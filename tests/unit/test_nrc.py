@@ -12,7 +12,7 @@ class TestNRCDecoder:
         assert NRCDecoder.decode(0x22) == "Conditions Not Correct"
 
     def test_0x78_returns_response_pending(self):
-        assert NRCDecoder.decode(0x78) == "Response Pending"
+        assert NRCDecoder.decode(0x78) == "requestCorrectlyReceivedResponsePending"
 
     def test_0x7f_returns_service_not_supported_in_active_session(self):
         assert NRCDecoder.decode(0x7F) == "Service Not Supported In Active Session"

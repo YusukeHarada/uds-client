@@ -20,13 +20,18 @@ class TestECUResetRequest:
         assert frame[0] == 0x11
         assert frame[1] == 0x01
 
+    def test_build_key_off_on_reset(self):
+        frame = ECUReset().build_request(reset_type=0x02)
+        assert frame[0] == 0x11
+        assert frame[1] == 0x02
+
     def test_build_soft_reset(self):
         frame = ECUReset().build_request(reset_type=0x03)
         assert frame[1] == 0x03
 
     def test_invalid_reset_type_raises(self):
         with pytest.raises(ValueError, match="reset_type must be"):
-            ECUReset().build_request(reset_type=0x02)
+            ECUReset().build_request(reset_type=0x04)
 
 
 class TestECUResetResponse:

@@ -52,12 +52,17 @@ class TestDiagnosticSessionControlResponse:
         result = svc.parse_response(_positive_response(0x01))
         assert result.success is True
         assert result.session_type == 0x01
+        # P2ServerMax=0x0019=25ms, P2*ServerMax=0x01F4=500*25ms=12500ms
+        assert result.p2_server_max_ms == 25
+        assert result.p2_star_server_max_ms == 12500
 
     def test_parse_positive_response_extended(self):
         svc = DiagnosticSessionControl()
         result = svc.parse_response(_positive_response(0x03))
         assert result.success is True
         assert result.session_type == 0x03
+        assert result.p2_server_max_ms == 25
+        assert result.p2_star_server_max_ms == 12500
 
     def test_parse_nrc_0x12(self):
         svc = DiagnosticSessionControl()
