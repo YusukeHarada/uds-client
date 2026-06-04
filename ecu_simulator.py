@@ -47,7 +47,7 @@ SUPPRESS_RESPONSE_BIT          = 0x80
 
 # ── テスト用データ ─────────────────────────────────────────────────────
 SUPPORTED_SESSIONS = {0x01, 0x02, 0x03}
-VALID_RESET_TYPES  = {0x01, 0x03}
+VALID_RESET_TYPES  = {0x01, 0x02, 0x03}
 
 DID_TABLE: dict[int, bytes] = {
     0xF190: b"SIMVIN0000000001",
@@ -185,6 +185,10 @@ def handle_client(conn: socket.socket, addr: tuple,
             if not header_data:
                 break
             _ver, _inv, payload_type, payload_length = struct.unpack_from(">BBHI", header_data)
+            # ISO 13400-2: inverse version check
+            if _inv != (~_ver & 0xFF):
+                print(f"[SIM] Invalid DoIP header: version={hex(_ver)} inverse={hex(_inv)}, discarding")
+                break
             payload = _recv_exact(conn, payload_length) if payload_length > 0 else b""
             if payload is None:
                 break
