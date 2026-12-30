@@ -1,5 +1,14 @@
 # UDS診断ツール (DoIP対応)
 
+> [!IMPORTANT]
+> **このリポジトリの開発は終了しました。後継は [vehicle-diag](https://github.com/YusukeHarada/vehicle-diag) です。**
+>
+> DoIP での診断、GUI、ECU シミュレータは vehicle-diag に移しました。コマンドの対応は[移行表](https://github.com/YusukeHarada/vehicle-diag#旧ツールからの移行)を参照してください。
+>
+> このリポジトリには次の不具合が残っています（vehicle-diag では修正済み）。
+> - DiagnosticSessionControl の P2\* を 25ms 単位で計算している（正しくは 10ms 単位）
+> - NRC 0x78（応答保留）を受けると、最終応答を待たずに失敗として扱う
+
 TDD + ATDDで段階的に開発するUDS診断ツールです。
 
 ## 対応プロトコル
